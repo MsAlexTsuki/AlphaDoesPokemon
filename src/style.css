@@ -1,0 +1,178 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #f4f5f8;
+  background: #10131b;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  --muted: #9299aa;
+  --panel: #191e29;
+  --line: #2a3140;
+  --accent: #f2bd55;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(80, 91, 128, .22), transparent 55%),
+    #10131b;
+}
+
+button, a { font: inherit; }
+
+.app-shell {
+  width: min(100% - 40px, 980px);
+  margin: 0 auto;
+  padding: 28px 0 24px;
+}
+
+.topbar, .brand, .panel-heading, .arena-footer, .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  gap: 11px;
+  color: #f4f5f8;
+  text-decoration: none;
+  font: 700 13px "Space Grotesk", sans-serif;
+  letter-spacing: .09em;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 11px;
+  color: #17191f;
+  background: var(--accent);
+  font-size: 19px;
+}
+
+.brand-accent { color: var(--accent); }
+.build-label, .eyebrow, .slot-label, .footer {
+  font-size: 10px;
+  letter-spacing: .14em;
+  font-weight: 700;
+}
+.build-label { color: var(--muted); }
+
+.intro { padding: 76px 0 38px; }
+.eyebrow { margin: 0 0 12px; color: var(--accent); }
+h1, h2, p { margin-top: 0; }
+h1 {
+  margin-bottom: 16px;
+  font: 700 clamp(38px, 7vw, 64px)/1.04 "Space Grotesk", sans-serif;
+  letter-spacing: -.055em;
+}
+h1 span { color: var(--accent); }
+.intro-copy { max-width: 470px; color: var(--muted); line-height: 1.7; }
+
+.game-panel, .collection-panel {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(25, 30, 41, .92);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, .16);
+}
+.panel-heading { gap: 16px; margin-bottom: 22px; }
+.panel-heading h2, .collection-panel h2 {
+  margin: 0;
+  font: 600 21px "Space Grotesk", sans-serif;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+.status-pill span { width: 6px; height: 6px; border-radius: 50%; background: #777f8e; }
+
+.battlefield {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 510px;
+  margin: 0 auto;
+  padding: 12px;
+  border: 1px solid #30394b;
+  border-radius: 14px;
+  background: #131925;
+}
+.battle-slot {
+  display: flex;
+  min-height: 105px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px dashed #3a4559;
+  border-radius: 10px;
+  color: #717b8e;
+  background: rgba(255,255,255,.015);
+}
+.slot-plus { font-size: 23px; font-weight: 300; }
+.slot-label { font-size: 8px; color: #6f788a; }
+
+.arena-footer { gap: 18px; margin-top: 20px; }
+.arena-footer p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.arena-footer button {
+  padding: 11px 17px;
+  border: 0;
+  border-radius: 9px;
+  color: #777d88;
+  background: #343b48;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.arena-footer button:disabled { cursor: not-allowed; opacity: .7; }
+
+.collection-panel { margin-top: 18px; }
+.empty-collection {
+  display: flex;
+  min-height: 125px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  border: 1px dashed #343d4e;
+  border-radius: 12px;
+  text-align: center;
+}
+.collection-icon { margin-bottom: 8px; color: var(--accent); font-size: 21px; }
+.empty-collection p { margin: 0 0 5px; font-size: 13px; font-weight: 600; }
+.empty-collection span:last-child { color: var(--muted); font-size: 11px; }
+.footer { gap: 12px; padding: 25px 2px 0; color: #687184; font-size: 9px; }
+
+@media (max-width: 600px) {
+  .app-shell { width: min(100% - 28px, 500px); padding-top: 18px; }
+  .build-label { font-size: 8px; }
+  .intro { padding: 58px 0 28px; }
+  .game-panel, .collection-panel { padding: 17px; border-radius: 15px; }
+  .panel-heading { align-items: flex-start; }
+  .panel-heading h2, .collection-panel h2 { font-size: 18px; }
+  .status-pill { padding: 7px 8px; font-size: 8px; }
+  .battlefield { gap: 7px; padding: 8px; }
+  .battle-slot { min-height: clamp(72px, 21vw, 100px); }
+  .arena-footer { align-items: stretch; flex-direction: column; }
+  .arena-footer button { width: 100%; }
+  .footer { align-items: flex-start; flex-direction: column; gap: 7px; }
+}
